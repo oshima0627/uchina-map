@@ -136,3 +136,14 @@ SEO・収益導線まわりの変更を日付つきで記録し、あとで GSC 
 
 ### オーナー判断待ち（追加）
 - 料金・駐車場が「不明」のスポットは、スキーマに「不明」の値がないため、詳細ページのバッジは「駐車場あり（有料）」と表示される（Q&A は `parkingNote` に置き換わる）。`parkingFree` の三値化（不明を表示できる）を検討する。
+
+## 2026-12-20 `/recommend/` ソフト404対策
+
+| # | 変更 | 主なファイル | 目的 |
+|---|------|--------------|------|
+| 16 | `/recommend/` の初期HTML（静的エクスポート）に、定番おすすめスポット5件（`/spots/[id]/` への内部リンク・エリア・特徴）と、晴れの日・雨の日・年齢別の選び方ガイドをサーバー描画で追加。件数は `spots.ts` から集計。既存の条件選択フォーム（子の年齢・滞在可能時間・エリア・おすすめを見る）は維持 | `src/app/recommend/page.tsx`, `src/app/recommend/recommend-guide.tsx`（新規） | Google Search Console のソフト404判定の解消。ボタンを押さないクローラにも本文と内部リンクが見えるようにする |
+
+### 補足
+- 定番5件: `motobu-churaumi-aquarium`, `motobu-kaiyohaku-park`, `okinawa-kodomonokuni`, `naha-okimu`, `kitanakagusuku-aeon-rycom`。記載は各スポットの `description` / `highlights` / `ageTags` / `durationMin` / `price` / 明示フラグ / 出典つき `parkingNote` のみ。
+- 駐車場の「無料」表記は `parkingNote` があるスポットに限る（`parkingFree` の既定値 true を根拠にしない）。
+- スポットデータ・写真・AdSense ユニットは変更していない。
