@@ -9,6 +9,7 @@ const MAX = 3;
 
 /**
  * SpotCard グリッドに 4枚ごと1枚（最大3枚）の PR カードを差し込む。
+ * 4枚おきなので、一覧内で PR カードが連続することはない。
  */
 export function SpotGridWithOffers({
   spots,
