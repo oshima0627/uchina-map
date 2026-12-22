@@ -147,3 +147,15 @@ SEO・収益導線まわりの変更を日付つきで記録し、あとで GSC 
 - 定番5件: `motobu-churaumi-aquarium`, `motobu-kaiyohaku-park`, `okinawa-kodomonokuni`, `naha-okimu`, `kitanakagusuku-aeon-rycom`。記載は各スポットの `description` / `highlights` / `ageTags` / `durationMin` / `price` / 明示フラグ / 出典つき `parkingNote` のみ。
 - 駐車場の「無料」表記は `parkingNote` があるスポットに限る（`parkingFree` の既定値 true を根拠にしない）。
 - スポットデータ・写真・AdSense ユニットは変更していない。
+
+## 2026-12-23 PRカードの見た目差別化と連続配置の解消
+
+| # | 変更 | 主なファイル | 目的 |
+|---|------|--------------|------|
+| 17 | インフィードおよび「あわせてチェック」の PR カードを、通常スポットカードと区別できる見た目に変更。砂色背景・ハイビスカスの枠線、塗りつぶしの「PR」バッジ、サービス名「楽天トラベル 観光体験」、CTA「体験チケットを見る」を追加。価格・割引・ポイント還元・キャンペーン文言は書いていない | `src/components/ads/in-feed-offer-card.tsx`, `src/components/ads/related-offers-section.tsx` | スマホ幅でも広告枠・外部サービス・クリック対象だと一目で分かるようにする |
+| 18 | 「あわせてチェック」の楽天オファーを近い順の最大2件から最大1件に変更。一覧のインフィードは従来どおり4枚ごと1枚（最大3枚）で、PRカードは連続しない | `src/lib/related-offers.ts`, `src/app/spots/[id]/page.tsx`, `src/components/ads/spot-grid-with-offers.tsx` | 那覇空港キッズスペースなど、スマホで PR カードが2件縦積みになる状態を解消する |
+
+### 補足
+- 既存の PR 表記（見出しの PR、カード下の「楽天トラベル・広告」、セクション末尾の【PR】開示文、`rel="sponsored nofollow noopener noreferrer"`）は維持。
+- `/recommend/` の初期HTML（定番5スポット・選び方ガイド）は変更していない。
+- スポットデータ・写真・AdSense ユニットは変更していない。

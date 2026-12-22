@@ -533,7 +533,7 @@ export default async function SpotDetailPage({
           <AffiliateTicketCta href={affiliateUrl} spotName={spot.name} />
         )}
 
-        {/* 楽天CTAが無い流入の多い施設ページだけ。近くの既存オファーを最大2件、PR表記つきで */}
+        {/* 楽天CTAが無い流入の多い施設ページだけ。近くの既存オファーを最大1件、PR表記つきで */}
         {!affiliateUrl && PR_SECTION_SPOT_IDS.includes(spot.id) && (
           <RelatedOffersSection spot={spot} />
         )}

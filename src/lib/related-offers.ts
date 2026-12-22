@@ -29,7 +29,7 @@ export const PR_SECTION_SPOT_IDS: readonly string[] = [
 
 /** この距離（直線）より遠いオファーは「近く」とは言えないので出さない */
 const MAX_DISTANCE_KM = 45;
-const MAX_OFFERS = 2;
+const MAX_OFFERS = 1;
 
 export type RelatedOffer = {
   offer: AffiliateOffer;
@@ -38,7 +38,8 @@ export type RelatedOffer = {
 };
 
 /**
- * スポットの近くにある既存の楽天オファーを、直線距離の近い順に最大2件返す。
+ * スポットの近くにある既存の楽天オファーを、直線距離の近い順に最大1件返す。
+ * スマホ幅ではカードが縦積みになるため、PRカードが連続しないよう1件に絞る。
  * オファーの対象スポットは offer.id（`rakuten-<spotId>`）から引く。
  * 屋内かつ雨OKの対象にだけ「雨の日の候補にも」と添える（データにあることだけを書く）。
  */
