@@ -87,17 +87,19 @@ export default function RootLayout({
         </main>
         <BottomNav />
         <footer className="border-t border-border pt-6 pb-28 md:pb-6 mt-12">
-          <div className="site-container px-4 flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4 text-xs text-charcoal/75">
-            <span>
-              © 2026 うちなー子連れマップ・Nexeed Lab — 沖縄の親子が、もっと自由にお出かけできるように。
+          <div className="site-container px-4 flex flex-col gap-3 text-xs text-charcoal/75">
+            <span className="block w-full text-center">
+              © 2026 うちなー子連れマップ — 沖縄の親子が、もっと自由にお出かけできるように。
             </span>
-            <div className="shrink-0 flex items-center gap-4">
-              <Link href="/about" className="hover:text-charcoal hover:underline">
-                このサイトについて
-              </Link>
-              <Link href="/privacy" className="hover:text-charcoal hover:underline">
-                プライバシーポリシー
-              </Link>
+            <div className="flex md:justify-end">
+              <div className="shrink-0 flex items-center gap-4">
+                <Link href="/about" className="hover:text-charcoal hover:underline">
+                  このサイトについて
+                </Link>
+                <Link href="/privacy" className="hover:text-charcoal hover:underline">
+                  プライバシーポリシー
+                </Link>
+              </div>
             </div>
           </div>
         </footer>
